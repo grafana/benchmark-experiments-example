@@ -60,12 +60,13 @@ func options(cfg RunConfig, backend o11y.Backend) ([]aisdk.GenerateOption, error
 }
 
 func mcpOptions(rawURL string, token string) anthropic.AnthropicOptions {
+	enabled := true
 	return anthropic.AnthropicOptions{MCPServers: []anthropic.MCPServer{{
 		Name:               "o11y-bench-grafana",
 		URL:                rawURL,
-		AuthorizationToken: token,
+		AuthorizationToken: &token,
 		ToolConfiguration: &anthropic.MCPToolConfiguration{
-			Enabled: true,
+			Enabled: &enabled,
 		},
 	}}}
 }
